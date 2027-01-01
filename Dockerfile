@@ -1,6 +1,6 @@
 # The full image builds wheels, including any locked package that ships only
 # as a source distribution. Its compilers and libraries stay out of the runtime.
-FROM python:3.15@sha256:e4bc83a3314d078d651f06c8440e9a03ba892ee2f6577437f174abd8731fb343 AS build
+FROM python:3.15@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3 AS build
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -17,7 +17,7 @@ COPY orthanc_tools/ ./orthanc_tools/
 COPY LICENSE.txt MANIFEST.in pyproject.toml README.md setup.cfg setup.py requirements.txt ./
 RUN python -m build --no-isolation --wheel --outdir /wheels/runtime .
 
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 
 ARG VCS_REF=unknown
 LABEL org.opencontainers.image.source="https://github.com/rczobor/python-orthanc-tools" \
