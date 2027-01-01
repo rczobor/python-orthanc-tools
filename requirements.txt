@@ -1,7 +1,7 @@
 orthanc-api-client==0.25.3
 requests==2.34.2
 pydicom==3.0.2
-hl7==0.4.5
+hl7==0.6.1
 schedule==1.2.2
 pika==1.5.0
 inquirer==3.4.1
